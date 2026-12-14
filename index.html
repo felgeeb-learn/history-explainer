@@ -879,6 +879,10 @@ const LET=['أ','ب','ج','د'];
 const shuf=q=>{let h=0;for(const ch of q.q)h=(h*31+ch.charCodeAt(0))>>>0;const rnd=()=>(h=(h*1103515245+12345)>>>0)/4294967296;const c=q.o[q.a];const o=q.o.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q.o=o;q.a=o.indexOf(c)};
 L.forEach(l=>{l.examples.forEach(e=>e.o&&shuf(e));l.practice.forEach(p=>p.o&&shuf(p));l.exam.q1.forEach(shuf);l.exam.q2.forEach(shuf)});
 const units={1:"الوحدة الأولى: مدخل لدراسة حضارة مصر والعالم القديم",2:"الوحدة الثانية: حضارة مصر القديمة (الفرعونية)"};
+const requestedUnit=new URLSearchParams(location.search).get('unit');
+const scope=/^[12]$/.test(requestedUnit||'')?Number(requestedUnit):0;
+const lessons=scope?L.filter(l=>l.unit===scope):L;
+if(scope)document.title=`شرح ${units[scope]}`;
 const exMax=x=>x.q1.length+x.q2.length*2+x.q3.reduce((a,q)=>a+q.pts.length,0);
 
 const heroSVG=`<svg viewBox="0 0 520 300" role="img" aria-label="رسم للأهرامات ونهر النيل عند الغروب">
@@ -898,20 +902,20 @@ const heroSVG=`<svg viewBox="0 0 520 300" role="img" aria-label="رسم للأه
 </svg>`;
 
 function home(){
- const done=L.filter(l=>S[l.id]).length;
- const avg=done?Math.round(L.filter(l=>S[l.id]).reduce((a,l)=>a+S[l.id].best,0)/done):0;
+ const done=lessons.filter(l=>S[l.id]).length;
+ const avg=done?Math.round(lessons.filter(l=>S[l.id]).reduce((a,l)=>a+S[l.id].best,0)/done):0;
  const card=l=>{const s=S[l.id];return `<a class="card" href="#l-${l.id}" style="text-decoration:none">
  <span class="num">الدرس ${AR(l.n)} • ص ${l.pages}</span><h3>${l.title}</h3>
  <span class="muted clamp" style="font-size:15px">${l.idea}</span>
  <span class="meta"><span>${AR(l.sections.length)} محاور • امتحان ${AR(exMax(l.exam))} درجة</span>${s?`<span class="pill done">أفضل نتيجة ${AR(s.best)}٪</span>`:`<span class="pill">ابدأ</span>`}</span></a>`};
  app.innerHTML=`
 <section class="band hero"><div class="wrap"><div>
-<h1>التاريخ – الصف الأول الثانوي</h1>
+<h1>${scope?units[scope]:'التاريخ – الصف الأول الثانوي'}</h1>
 <p>شرح تفاعلي للفصل الدراسي الأول من كتاب الوزارة: <b>أهم نقاط كل درس</b>، وحيل للحفظ، وأمثلة محلولة، وتدريب فوري، و<b>امتحان قصير بعد كل درس</b> على نمط تقييمات الوزارة ونماذج الكتب الخارجية، مع نموذج إجابة وتقرير بالنتيجة.</p>
-<div class="stats"><div class="stat"><strong>${AR(L.length)}</strong>دروس</div><div class="stat"><strong>${AR(done)}/${AR(L.length)}</strong>امتحانات منتهية</div><div class="stat"><strong>${done?AR(avg)+'٪':'—'}</strong>متوسط أفضل نتائجك</div></div>
+<div class="stats"><div class="stat"><strong>${AR(lessons.length)}</strong>دروس</div><div class="stat"><strong>${AR(done)}/${AR(lessons.length)}</strong>امتحانات منتهية</div><div class="stat"><strong>${done?AR(avg)+'٪':'—'}</strong>متوسط أفضل نتائجك</div></div>
 </div>${heroSVG}</div></section>
 <section class="band"><div class="wrap">
-${[1,2].map(u=>`<div class="unit" style="margin-bottom:30px"><h2>${units[u]}</h2><p class="muted">اضغط على الدرس لفتح صفحته، وفي آخرها امتحان الدرس.</p><div class="grid">${L.filter(l=>l.unit==u).map(card).join('')}</div></div>`).join('')}
+${(scope?[scope]:[1,2]).map(u=>`<div class="unit" style="margin-bottom:30px"><h2>${scope?'دروس الوحدة':units[u]}</h2><p class="muted">اضغط على الدرس لفتح صفحته، وفي آخرها امتحان الدرس.</p><div class="grid">${L.filter(l=>l.unit==u).map(card).join('')}</div></div>`).join('')}
 </div></section>
 <section class="band sandband"><div class="wrap">
 <h2 style="font-size:clamp(24px,3vw,32px)">نظام امتحان التاريخ (الثانوية – الصف الأول)</h2>
@@ -932,11 +936,11 @@ ${[1,2].map(u=>`<div class="unit" style="margin-bottom:30px"><h2>${units[u]}</h2
 function opts(o,qid){return `<div class="opts">${o.map((t,i)=>`<button class="opt" data-q="${qid}" data-i="${i}">(${LET[i]}) ${t}</button>`).join('')}</div>`}
 
 function lesson(l){
- const i=L.indexOf(l),prev=L[i-1],next=L[i+1];
+ const i=lessons.indexOf(l),prev=lessons[i-1],next=lessons[i+1];
  const tl=l.timeline?`<div class="sec"><div class="wrap"><h2>${l.unit==1?'خط زمني للعصور التاريخية':'خط زمني لعصور مصر الفرعونية'}</h2><div class="tl">${l.timeline.map(t=>`<div class="s${t[3]===0?0:1}" style="flex:${t[2]} 1 0"><strong>${t[0]}</strong>${t[1]}</div>`).join('')}</div>${l.unit==2?'<p class="muted" style="font-size:14px;margin:6px 0 0">الفيروزي = عصر قوة وازدهار، والبني = عصر ضعف واضمحلال. التواريخ قبل الميلاد.</p>':''}</div></div>`:'';
  let pi=0;
  app.innerHTML=`
-<div class="top"><div class="wrap"><button class="btn alt" data-go="home">→ رجوع لقائمة الدروس</button><span class="t">${l.title}</span></div>
+<div class="top"><div class="wrap"><button class="btn alt" data-go="home">→ رجوع ${scope?'لدروس الوحدة':'لقائمة الدروس'}</button><span class="t">${l.title}</span></div>
 <nav class="links"><a href="#l-${l.id}" data-sc="kp">أهم النقاط</a><a href="#l-${l.id}" data-sc="terms">المصطلحات</a><a href="#l-${l.id}" data-sc="tips">نصائح وحيل</a><a href="#l-${l.id}" data-sc="ex">أمثلة محلولة</a><a href="#l-${l.id}" data-sc="pr">تدريب</a><a href="#exam-${l.id}">امتحان الدرس</a></nav></div>
 <section class="band lhead"><div class="wrap"><span>${units[l.unit].split(':')[0]} • الدرس ${AR(l.n)} • صفحات الكتاب ${l.pages}</span><h1>${l.title}</h1><div class="idea"><strong>الفكرة في جملة:</strong> ${l.idea}</div></div></section>
 <div class="sec" id="kp"><div class="wrap"><h2>أهم نقاط الدرس</h2><div class="kp">${l.sections.map((s,k)=>`<details ${k<2?'open':''}><summary>${s.h}</summary><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}</div>
@@ -967,7 +971,7 @@ function exam(l){
  const x=l.exam,max=exMax(x);
  const mc=(arr,p,mk)=>arr.map((q,k)=>`<div class="q" id="${p}${k}"><div class="qt">${AR(k+1)}) ${q.q}</div>${opts(q.o,p+k)}<div class="why"></div></div>`).join('');
  app.innerHTML=`
-<div class="top"><div class="wrap"><button class="btn alt" data-go="l-${l.id}">→ رجوع لشرح الدرس</button><span class="t">امتحان: ${l.title}</span><button class="btn alt" data-go="home">القائمة</button></div></div>
+<div class="top"><div class="wrap"><button class="btn alt" data-go="l-${l.id}">→ رجوع لشرح الدرس</button><span class="t">امتحان: ${l.title}</span><button class="btn alt" data-go="home">${scope?'دروس الوحدة':'القائمة'}</button></div></div>
 <section class="band exhead"><div class="wrap"><span>امتحان الدرس ${AR(l.n)} • ${units[l.unit].split(':')[0]}</span><h1>${l.title}</h1><p style="margin:0">الدرجة الكلية ${AR(max)} • جاوب على الكل ثم اضغط «سلّم الامتحان». المقالي هتصححه بنفسك بنموذج الإجابة.</p></div></section>
 <div class="sec"><div class="wrap">
 <div class="qsec"><h2>السؤال الأول: اختر الإجابة الصحيحة <span>(${AR(x.q1.length)} درجات)</span></h2>${mc(x.q1,'a')}</div>
@@ -999,7 +1003,7 @@ function exam(l){
 <div class="bars">${bar('السؤال الأول (تذكر)',a,m1)}${bar('السؤال الثاني (فهم)',b,m2)}${bar('السؤال الثالث (مقالي)',c,m3)}</div>
 <h3>توصيات المراجعة</h3><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul>
 ${wrong.length?`<h3>أسئلة تحتاج مراجعة (${AR(wrong.length)})</h3><ul>${wrong.map(w=>`<li>السؤال ${w.sec} (${AR(w.n)}): ${w.q.q}<br><strong style="color:var(--ok)">الصحيح: (${LET[w.q.a]}) ${w.q.o[w.q.a]}</strong>${w.p===undefined?' • لم تجب':` • إجابتك: (${LET[w.p]}) ${w.q.o[w.p]}`}${w.q.w?`<br><span class="muted">${w.q.w}</span>`:''}</li>`).join('')}</ul>`:'<h3>لا توجد أخطاء في أسئلة الاختيار، أحسنت</h3>'}
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn alt" style="text-decoration:none;border-radius:12px;padding:10px 18px" href="#l-${l.id}">→ ارجع لشرح الدرس</a>${L[L.indexOf(l)+1]?`<a class="btn" style="text-decoration:none;border-radius:12px;padding:10px 18px" href="#l-${L[L.indexOf(l)+1].id}">الدرس التالي ←</a>`:''}</div>`;
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn alt" style="text-decoration:none;border-radius:12px;padding:10px 18px" href="#l-${l.id}">→ ارجع لشرح الدرس</a>${lessons[lessons.indexOf(l)+1]?`<a class="btn" style="text-decoration:none;border-radius:12px;padding:10px 18px" href="#l-${lessons[lessons.indexOf(l)+1].id}">الدرس التالي ←</a>`:''}</div>`;
  };
  document.getElementById('sub').addEventListener('click',()=>{
   if(!submitted){
@@ -1017,8 +1021,8 @@ ${wrong.length?`<h3>أسئلة تحتاج مراجعة (${AR(wrong.length)})</h3
 
 function route(){
  const h=location.hash.slice(1);let m;
- if((m=h.match(/^l-(.+)$/))&&L.find(l=>l.id==m[1]))lesson(L.find(l=>l.id==m[1]));
- else if((m=h.match(/^exam-(.+)$/))&&L.find(l=>l.id==m[1]))exam(L.find(l=>l.id==m[1]));
+ if((m=h.match(/^l-(.+)$/))&&lessons.find(l=>l.id==m[1]))lesson(lessons.find(l=>l.id==m[1]));
+ else if((m=h.match(/^exam-(.+)$/))&&lessons.find(l=>l.id==m[1]))exam(lessons.find(l=>l.id==m[1]));
  else home();
  scrollTo(0,0);
 }
@@ -1035,4 +1039,4 @@ route();
 
 </script>
 </body>
-</html>
+                                                                                    </html>
