@@ -135,6 +135,11 @@ textarea{width:100%;min-height:110px;font:16px/1.7 inherit;font-family:inherit;p
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.links,button{display:none!important}}
+.scheme.manual-scheme fieldset{margin:9px 0;padding:9px 12px;border:1px solid var(--line,#b7aca1);border-radius:8px}
+.manual-scheme legend{max-width:100%;padding-inline:4px;font-weight:700}
+.manual-scheme .mark-options{display:flex;flex-wrap:wrap;gap:4px 22px}
+.manual-scheme .mark-options label{display:flex;align-items:center;gap:7px;padding:5px 0}
+.manual-guide{margin:10px 0;font-size:15px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -221,7 +226,7 @@ sections:[
 "تعريفها: <b>كل ما كُتب أو نُقش وينتمي لزمن وقوع الحدث</b>.",
 "<b>١. الآثار</b>: <b>المصدر الأساسي</b> لدراسة الحضارات؛ كل البقايا الأثرية القائمة (الأهرامات، المعابد) والتي يُعثر عليها أثناء الحفر مثل التماثيل والتمائم والمومياوات. ورد ترتيب الملوك في: حجر بالرمو، قوائم الكرنك وأبيدوس وسقارة.",
 "<b>٢. النقوش</b>: رسوم وكتابات مدونة على مواد صلبة كالحجر والرخام والمعادن (خاصة البرونز) والخشب والصلصال، ونوعان: <b>غائرة</b> مثل <b>حجر بالرمو</b>، و<b>بارزة</b> مثل <b>صلاية نعرمر</b>.",
-"<b>حجر بالرمو</b>: لوحة كبيرة من حجر <b>الديوريت الأسود</b> طولها حوالي مترين، عُثر عليه في <b>منف</b>، دُوّن عليه أسماء حكام مصر <b>منذ عصر ما قبل الأسرات حتى ثلث ملوك الأسرة الخامسة</b> وأهم الأحداث (حروب، إقامة معابد وتماثيل).",
+"<b>حجر بالرمو</b>: لوحة كبيرة من حجر <b>الديوريت الأسود</b> طولها حوالي مترين، عُثر عليه في <b>منف</b>، دُوّن عليه أسماء حكام مصر <b>منذ عصر ما قبل الأسرات حتى ثالث ملوك الأسرة الخامسة</b> وأهم الأحداث (حروب، إقامة معابد وتماثيل).",
 "<b>صلاية نعرمر (مينا)</b>: لوحة من حجر <b>الشيست الأخضر</b> بها رسوم بارزة من الأمام والخلف تصور الملك <b>يضرب الأعداء</b> ومناظر للجنود وأشكال زخرفية ورمزية، من <b>الأسرة الأولى ٣٢٠٠ ق.م</b>. تفيد في دراسة الجانب <b>الفني والعسكري</b>.",
 "<b>٣. البرديات</b>: المادة الوثائقية المكتوبة على لفائف من ورق البردي، مصدر خصب لجوانب الحضارة، و<b>مصر المصدر الوحيد لورق البردي</b> الذي كانت تصدره للشعوب الأخرى.",
 "<b>بردية إيبرس الطبية</b>: <b>أقدم مخطوطة علمية محفوظة</b>، مرجع للأمراض الباطنية والعيون والجلد والأطراف والنساء وبعض الجراحات، وتتضمن مصطلحات التشريح الفسيولوجي والعلاج ⇐ دليل على <b>تقدم المصريين في الطب</b>.",
@@ -279,7 +284,7 @@ q2:[
 {q:"يعتبر الفارق الجوهري بين المصادر الأولية والمراجع:",o:["المادة المستخدمة","الفترة الزمنية","التفاعل مع البيئة","الأحداث التاريخية"],a:1,w:"الأولية معاصرة للحدث والمراجع كُتبت بعده بسنوات."},
 {q:"إذا أردنا دراسة جوانب الحضارة الإغريقية القديمة السياسية والاقتصادية يمكن الاعتماد على:",o:["كتابات مانيتون","قصة الطوفان","الإلياذة والأوديسة","بردية إيبرس"],a:2,w:"هوميروس مصدر للمعلومات السياسية والاقتصادية والحضارية لبلاد الإغريق."},
 {q:"تتفق أسطورة إيزيس وأوزوريس مع صلاية نعرمر في أن كلاهما:",o:["يوثقان لحضارة اليونان","من المصادر الأولية الدقيقة","يتسمان بالمبالغة","يقدمان معلومات عن الحضارة المصرية القديمة"],a:3,w:"الأولى ثانوية والثانية أولية، لكن المشترك أن كليهما عن مصر."},
-{q:"تمثل الصورة إحدى البرديات المصرية، نستنتج أن البرديات أكثر دقة كمصدر تاريخي من:",o:["حجر بالرمو","صلاية نعرمر","كتابات مانيتون","قصة إيزيس وأوزوريس"],a:3,w:"المقارنة الصحيحة بين مصدر أولي ومصدر ثانوي (أسطورة)."},
+{q:"تعد البرديات المصرية مصدرًا أوليًا. أي المصادر التالية تُعد البرديات أدق منه في دراسة تاريخ مصر القديمة؟",o:["حجر بالرمو","صلاية نعرمر","كتابات مانيتون","قصة إيزيس وأوزوريس"],a:3,w:"المقارنة الصحيحة بين مصدر أولي ومصدر ثانوي (أسطورة)."},
 {q:"يخرج عن الأهمية التاريخية لحجر بالرمو كمصدر لدراسة الحضارة معرفة:",o:["الأحداث الحربية في الدولة القديمة","أسماء ملوك الأسرة الثالثة","ملوك مصر في عصر ما قبل الأسرات","تقدم المصريين القدماء في علوم الطب"],a:3,w:"الطب تعرفه من بردية إيبرس."}],
 q3:[
 {q:"حدد أهم مميزات كل من المصادر الأولية والثانوية لدراسة التاريخ.",pts:[{t:"الأولية: أكثر دقة وموضوعية.",k:["دقة","دقيق","موضوع"]},{t:"الأولية: معاصرة للأحداث وقت وقوعها.",k:["معاصر"]},{t:"الثانوية: متوفرة وسهلة الحصول عليها، وبديل عن المصادر الأولية المفقودة.",k:["متوفر","سهل","بديل","مفقود"]}]},
@@ -968,17 +973,20 @@ ${tl}
 }
 
 function exam(l){
- const x=l.exam,max=exMax(x);
+ const x=l.exam,max=exMax(x),manual=l.unit===1;
+ const oldBest=S[l.id]?.best??0, oldTries=S[l.id]?.tries??0;
+ const ptsHTML=(q,k)=>manual?`<strong>صحّح إجابتك بناءً على المعنى، لا على مجرد وجود الكلمات.</strong>${q.pts.map((p,j)=>`<fieldset><legend>${p.t}</legend><div class="mark-options">${[[1,'ذكرت المعنى كاملًا'],[.5,'ذكرته جزئيًا'],[0,'لم أذكره']].map(([v,label])=>`<label><input type="radio" name="grade-${l.id}-${k}-${j}" data-c="${k}" data-j="${j}" value="${v}">${label}</label>`).join('')}</div></fieldset>`).join('')}`:`<strong>نموذج الإجابة (Mark scheme): علّم على كل نقطة ذكرتها، درجة لكل نقطة. علّمنا مبدئيًا على النقاط التي وجدنا كلماتها المفتاحية في إجابتك، راجعها بأمانة.</strong>${q.pts.map((p,j)=>`<label><input type="checkbox" data-c="${k}" data-j="${j}"><span>${p.t}</span></label>`).join('')}`;
+ const fmt=n=>AR(n);
  const mc=(arr,p,mk)=>arr.map((q,k)=>`<div class="q" id="${p}${k}"><div class="qt">${AR(k+1)}) ${q.q}</div>${opts(q.o,p+k)}<div class="why"></div></div>`).join('');
  app.innerHTML=`
 <div class="top"><div class="wrap"><button class="btn alt" data-go="l-${l.id}">→ رجوع لشرح الدرس</button><span class="t">امتحان: ${l.title}</span><button class="btn alt" data-go="home">${scope?'دروس الوحدة':'القائمة'}</button></div></div>
-<section class="band exhead"><div class="wrap"><span>امتحان الدرس ${AR(l.n)} • ${units[l.unit].split(':')[0]}</span><h1>${l.title}</h1><p style="margin:0">الدرجة الكلية ${AR(max)} • جاوب على الكل ثم اضغط «سلّم الامتحان». المقالي هتصححه بنفسك بنموذج الإجابة.</p></div></section>
+<section class="band exhead"><div class="wrap"><span>امتحان الدرس ${AR(l.n)} • ${units[l.unit].split(':')[0]}</span><h1>${l.title}</h1><p style="margin:0">الدرجة الكلية ${AR(max)} • جاوب على الكل ثم اضغط «سلّم الامتحان». المقالي هتصححه بنفسك بنموذج الإجابة.${manual?' لكل عنصر درجة أو نصف درجة أو صفر.':''}</p></div></section>
 <div class="sec"><div class="wrap">
 <div class="qsec"><h2>السؤال الأول: اختر الإجابة الصحيحة <span>(${AR(x.q1.length)} درجات)</span></h2>${mc(x.q1,'a')}</div>
 <div class="qsec"><h2>السؤال الثاني: اختر الإجابة الصحيحة (فهم واستنتاج) <span>(${AR(x.q2.length*2)} درجات)</span></h2>${mc(x.q2,'b')}</div>
-<div class="qsec"><h2>السؤال الثالث: أجب عن الأسئلة الآتية <span>(${AR(x.q3.reduce((a,q)=>a+q.pts.length,0))} درجات)</span></h2>${x.q3.map((q,k)=>`<div class="q" id="c${k}"><div class="qt">${AR(k+1)}) ${q.q}</div><textarea id="ta-${l.id}-${k}" placeholder="اكتب إجابتك هنا في نقاط…"></textarea><div class="scheme"><strong>نموذج الإجابة (Mark scheme): علّم على كل نقطة ذكرتها، درجة لكل نقطة. علّمنا مبدئيًا على النقاط التي وجدنا كلماتها المفتاحية في إجابتك، راجعها بأمانة.</strong>${q.pts.map((p,j)=>`<label><input type="checkbox" data-c="${k}" data-j="${j}"><span>${p.t}</span></label>`).join('')}<div class="qmark" id="qm${k}"></div></div></div>`).join('')}</div>
+<div class="qsec"><h2>السؤال الثالث: أجب عن الأسئلة الآتية <span>(${AR(x.q3.reduce((a,q)=>a+q.pts.length,0))} درجات)</span></h2>${x.q3.map((q,k)=>`<div class="q" id="c${k}"><div class="qt">${AR(k+1)}) ${q.q}</div><textarea id="ta-${l.id}-${k}" placeholder="اكتب إجابتك هنا في نقاط…"></textarea><div class="scheme${manual?' manual-scheme':''}">${ptsHTML(q,k)}<div class="qmark" id="qm${k}"></div></div></div>`).join('')}</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn red" id="sub">سلّم الامتحان</button><button class="btn alt" id="rst">إعادة الامتحان</button></div>
-<div class="report" id="rep"></div>
+<p class="manual-guide" id="manual-guide" aria-live="polite" hidden></p><div class="report" id="rep"></div>
 </div></div>`;
  const pick={};let submitted=false;
  app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(submitted)return;const q=b.dataset.q;pick[q]=+b.dataset.i;app.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o=>o.classList.toggle('sel',o===b))}));
@@ -986,7 +994,7 @@ function exam(l){
   let a=0,b=0,c=0;const wrong=[];
   x.q1.forEach((q,k)=>{if(pick['a'+k]===q.a)a++;else wrong.push({sec:'الأول',n:k+1,q,p:pick['a'+k]})});
   x.q2.forEach((q,k)=>{if(pick['b'+k]===q.a)b+=2;else wrong.push({sec:'الثاني',n:k+1,q,p:pick['b'+k]})});
-  const ess=x.q3.map((q,k)=>{const n=app.querySelectorAll(`input[data-c="${k}"]:checked`).length;c+=n;document.getElementById('qm'+k).textContent=`درجتك: ${AR(n)} من ${AR(q.pts.length)}`;return n});
+  const ess=x.q3.map((q,k)=>{const marked=[...app.querySelectorAll(`input[data-c="${k}"]:checked`)];const n=manual?marked.reduce((sum,input)=>sum+Number(input.value),0):marked.length;c+=n;document.getElementById('qm'+k).textContent=`درجتك: ${fmt(n)} من ${AR(q.pts.length)}`;return n});
   const tot=a+b+c,pct=Math.round(tot/max*100);
   const g=pct>=85?['ممتاز','أداء قوي جدًا، راجع الفخاخ فقط وانتقل للدرس التالي.']:pct>=75?['جيد جدًا','قريب من الدرجة النهائية، راجع الأسئلة التي أخطأت فيها.']:pct>=65?['جيد','مستوى مقبول، أعد قراءة المحاور التي ظهرت في أخطائك ثم أعد الامتحان.']:pct>=50?['مقبول','تحتاج مراجعة أهم النقاط والأمثلة المحلولة قبل إعادة الامتحان.']:['يحتاج مراجعة','ابدأ من «الفكرة في جملة» ثم أهم النقاط والتدريب، وأعد الامتحان بعدها.'];
   const m1=x.q1.length,m2=x.q2.length*2,m3=x.q3.reduce((s,q)=>s+q.pts.length,0);
@@ -996,7 +1004,7 @@ function exam(l){
   if(b/m2<.8)tips.push('أسئلة الفهم والاستنتاج تحتاج ربط المعلومة بسببها ونتيجتها: راجع «نصائح وحيل» و«فخاخ الامتحان» والأمثلة المحلولة.');
   if(m3&&c/m3<.7)tips.push('في المقالي اكتب ٣ نقاط منفصلة على الأقل بكلمات الكتاب نفسها، وابدأ بالحكم في أسئلة «حدد مدى صحة».');
   if(!tips.length)tips.push('ممتاز في كل الأقسام. جرّب الدرس التالي، أو أعد الامتحان بعد أيام للتثبيت.');
-  const prev=S[l.id];S[l.id]={best:Math.max(pct,prev?prev.best:0),last:pct,tries:(prev?prev.tries:0)+1};save();
+  const prev=S[l.id];S[l.id]=manual?{best:Math.max(pct,oldBest),last:pct,tries:oldTries+1}:{best:Math.max(pct,prev?prev.best:0),last:pct,tries:(prev?prev.tries:0)+1};save();
   const rep=document.getElementById('rep');rep.classList.add('show');
   rep.innerHTML=`<h2 style="font-size:26px;margin-bottom:12px">تقرير الامتحان</h2>
 <div class="score"><span class="big">${AR(tot)}<span style="font-size:26px"> / ${AR(max)}</span></span><div><div class="grade">${AR(pct)}٪ • ${g[0]}</div><div class="muted">${g[1]}</div><div class="muted" style="font-size:14px">أفضل نتيجة لك في هذا الدرس: ${AR(S[l.id].best)}٪ • عدد المحاولات: ${AR(S[l.id].tries)}</div></div></div>
@@ -1006,15 +1014,27 @@ ${wrong.length?`<h3>أسئلة تحتاج مراجعة (${AR(wrong.length)})</h3
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn alt" style="text-decoration:none;border-radius:12px;padding:10px 18px" href="#l-${l.id}">→ ارجع لشرح الدرس</a>${lessons[lessons.indexOf(l)+1]?`<a class="btn" style="text-decoration:none;border-radius:12px;padding:10px 18px" href="#l-${lessons[lessons.indexOf(l)+1].id}">الدرس التالي ←</a>`:''}</div>`;
  };
  document.getElementById('sub').addEventListener('click',()=>{
+  const submit=document.getElementById('sub'), guide=document.getElementById('manual-guide');
+  const remaining=()=>max-x.q1.length-x.q2.length*2-app.querySelectorAll('.manual-scheme input:checked').length;
+  const updateGuide=()=>{const left=remaining();guide.hidden=false;guide.textContent=left?`قيّم عناصر المقالي قبل عرض النتيجة. العناصر المتبقية: ${AR(left)}.`:'اكتمل تقييم المقالي. اضغط «عرض التقرير» لحساب النتيجة.';};
   if(!submitted){
    submitted=true;
    [['a',x.q1],['b',x.q2]].forEach(([p,arr])=>arr.forEach((q,k)=>{const box=document.getElementById(p+k);box.querySelectorAll('.opt').forEach((o,j)=>{o.classList.remove('sel');if(j===q.a)o.classList.add('right');else if(j===pick[p+k])o.classList.add('wrong')});if(q.w){const w=box.querySelector('.why');w.textContent=q.w;w.classList.add('show')}}));
-   x.q3.forEach((q,k)=>{const t=norm(document.getElementById(`ta-${l.id}-${k}`).value);const sc=document.querySelector(`#c${k} .scheme`);sc.classList.add('show');
-    q.pts.forEach((p,j)=>{const hit=t.length>3&&p.k.some(w=>t.includes(norm(w)));sc.querySelector(`input[data-j="${j}"]`).checked=hit})});
+   x.q3.forEach((q,k)=>{const sc=document.querySelector(`#c${k} .scheme`);sc.classList.add('show');
+    const answer=document.getElementById(`ta-${l.id}-${k}`);
+    if(manual){answer.readOnly=true;return}
+    const t=norm(answer.value);q.pts.forEach((p,j)=>{const hit=t.length>3&&p.k.some(w=>t.includes(norm(w)));sc.querySelector(`input[data-j="${j}"]`).checked=hit})});
+   if(manual){
+    submit.textContent='عرض التقرير';updateGuide();
+    app.querySelectorAll('.manual-scheme input').forEach(input=>input.addEventListener('change',()=>{updateGuide();document.getElementById('rep').classList.remove('show');}));
+    document.querySelector('.manual-scheme').scrollIntoView({block:'center'});return;
+   }
    app.querySelectorAll('.scheme input').forEach(i=>i.addEventListener('change',calc));
-   document.getElementById('sub').textContent='تحديث التقرير';
+   submit.textContent='تحديث التقرير';
   }
-  calc();document.getElementById('rep').scrollIntoView({behavior:'smooth',block:'start'});
+  if(manual&&remaining()){updateGuide();const unmarked=[...app.querySelectorAll('.manual-scheme fieldset')].find(node=>!node.querySelector(':checked'));unmarked?.querySelector('input')?.focus();return}
+  calc();if(manual){guide.hidden=true;submit.textContent='تحديث التقرير'}
+  document.getElementById('rep').scrollIntoView({behavior:'smooth',block:'start'});
  });
  document.getElementById('rst').addEventListener('click',()=>{exam(l);scrollTo(0,0)});
 }
